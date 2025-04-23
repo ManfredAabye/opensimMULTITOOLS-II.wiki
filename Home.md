@@ -2,12 +2,12 @@
 
 ### 🔧 Systembereinigung  
 - [autoallclean](autoallclean)  
-- [cacheclean](#cacheclean)  
-- [clean_linux_logs](#clean_linux_logs)  
-- [dataclean](#dataclean)  
-- [logclean](#logclean)  
-- [mapclean](#mapclean)  
-- [pathclean](#pathclean)  
+- [cacheclean](cacheclean)  
+- [clean_linux_logs](clean_linux_logs)  
+- [dataclean](dataclean)  
+- [logclean](logclean)  
+- [mapclean](mapclean)  
+- [pathclean](pathclean)  
 
 ### 🖥 OpenSim-Steuerung  
 - [opensimbuild](#opensimbuild)  
