@@ -1,7 +1,7 @@
 ## 📖 Inhaltsverzeichnis  
 
 ### 🔧 Systembereinigung  
-- [autoallclean](#autoallclean)  
+- [autoallclean](autoallclean)  
 - [cacheclean](#cacheclean)  
 - [clean_linux_logs](#clean_linux_logs)  
 - [dataclean](#dataclean)  
