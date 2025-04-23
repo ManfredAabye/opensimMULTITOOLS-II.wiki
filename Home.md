@@ -1,32 +1,60 @@
 ## 📖 Inhaltsverzeichnis  
 
-### 🔧 Systembereinigung  
-- [autoallclean](autoallclean)  
-- [cacheclean](cacheclean)  
-- [clean_linux_logs](clean_linux_logs)  
-- [dataclean](dataclean)  
-- [logclean](logclean)  
-- [mapclean](mapclean)  
-- [pathclean](pathclean)  
-
-### 🖥 OpenSim-Steuerung  
-- [opensimbuild](opensimbuild)  
-- [opensimcopy](opensimcopy)  
-- [opensimgitcopy](opensimgitcopy)  
+### 🖥️ OpenSim Grundbefehle  
 - [opensimstart](opensimstart)  
 - [opensimstop](opensimstop)  
-- [opensimupgrade](opensimupgrade)  
-
-### 🔄 Git-Operationen  
-- [moneygitcopy](moneygitcopy)  
-- [osslscriptsgit](osslscriptsgit)  
-- [pbrtexturesgit](pbrtexturesgit)  
-
-### ⚙️ Serververwaltung  
+- [opensimrestart](opensimrestart)  
 - [check_screens](check_screens)  
-- [createdirectory](createdirectory)  
-- [database_setup](database_setup)  
-- [ini](ini)  
+
+### 🔄 System-Checks & Setup  
 - [servercheck](servercheck)  
+- [createdirectory](createdirectory)  
 - [setcrontab](setcrontab)  
+
+### 🔧 Git-Operationen  
+- [opensimgitcopy](opensimgitcopy)  
+- [moneygitcopy](moneygitcopy)  
+- [ruthrothgit](ruthrothgit)
+- [avatarassetsgit](avatarassetsgit)
+- [osslscriptsgit](osslscriptsgit)  
+- [pbrtexturesgit](pbrtexturesgit)
+- [downloadallgit](downloadallgit)  
 - [versionrevision](versionrevision)  
+
+### 📂 OpenSim Build & Deployment  
+- [opensimbuild](opensimbuild)  
+- [opensimcopy](opensimcopy)  
+- [opensimupgrade](opensimupgrade)  
+- [database_setup](database_setup)  
+
+### ⚙️ Konfigurationsmanagement  
+- [moneyserveriniconfig](moneyserveriniconfig)
+- [opensiminiconfig](opensiminiconfig)
+- [robusthginiconfig](robusthginiconfig)
+- [robustiniconfig](robustiniconfig)
+- [gridcommoniniconfig](gridcommoniniconfig)
+- [standalonecommoniniconfig](standalonecommoniniconfig)
+- [flotsaminiconfig](flotsaminiconfig)
+- [osslenableiniconfig](osslenableiniconfig)
+- [welcomeiniconfig](welcomeiniconfig)
+- [regionsiniconfig](regionsiniconfig)
+- [iniconfig](iniconfig)
+
+### 📜 XML- & INI-Operationen  
+- [verify_ini_section](verify_ini_section)  
+- [verify_ini_key](verify_ini_key)  
+- [add_ini_section](add_ini_section)  
+- [set_ini_key](set_ini_key)  
+- [del_ini_section](del_ini_section)
+- [verify_xml_section](verify_xml_section)  
+- [add_xml_section](add_xml_section)  
+- [del_xml_section](del_xml_section)
+
+### 🧹 Systembereinigung  
+- [reboot](reboot)  
+- [cacheclean](cacheclean)  
+- [logclean](logclean)  
+- [mapclean](mapclean)  
+- [renamefiles](renamefiles)  
+- [clean_linux_logs](clean_linux_logs)  
+
