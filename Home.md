@@ -40,12 +40,14 @@
 - [regionsiniconfig](regionsiniconfig)
 - [iniconfig](iniconfig)
 
-### 📜 XML- & INI-Operationen  
+### 📜 INI-Operationen  
 - [verify_ini_section](verify_ini_section)  
 - [verify_ini_key](verify_ini_key)  
 - [add_ini_section](add_ini_section)  
 - [set_ini_key](set_ini_key)  
 - [del_ini_section](del_ini_section)
+
+### 📜 XML-Operationen  
 - [verify_xml_section](verify_xml_section)  
 - [add_xml_section](add_xml_section)  
 - [del_xml_section](del_xml_section)
