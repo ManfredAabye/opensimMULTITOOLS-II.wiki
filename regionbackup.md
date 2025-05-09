@@ -2,7 +2,9 @@
 
 ## 📌 Zweck
 
-Die Funktion `regionbackup()` erstellt automatisierte Backups aller aktiven OpenSimulator-Regionen aus den Unterverzeichnissen `sim1`, `sim2`, ..., `sim999`. Jede Region wird vollständig gesichert: OAR, XML2, Terrain (PNG/RAW) und die Konfigurationsdatei.
+Die Funktion `regionbackup()` erstellt automatisierte Backups aller aktiven OpenSimulator-Regionen aus den Unterverzeichnissen `sim1`, `sim2`, ..., `sim999`. Jede Region wird vollständig gesichert: OAR, XML2, Terrain (PNG/RAW) sowie die zugehörige `.ini`-Konfiguration – basierend auf den **Sektionsnamen** (nicht Dateinamen!).
+
+Zusätzlich werden pro Simulator auch wichtige zentrale Konfigurationsdateien (`OpenSim.ini`, `GridCommon.ini`) gesichert.
 
 ---
 
@@ -11,57 +13,73 @@ Die Funktion `regionbackup()` erstellt automatisierte Backups aller aktiven Open
 Backups werden unter folgendem Pfad abgelegt:
 
 ```
-
 backup/simX/
 │
-├── 2025-05-09\_13-00-Region1.oar
-├── 2025-05-09\_13-00-Region1.xml2
-├── 2025-05-09\_13-00-Region1.png
-├── 2025-05-09\_13-00-Region1.raw
-└── 2025-05-09\_13-00-Region1.ini
-
-````
+├── 2025-05-09_13-00-Region1.oar
+├── 2025-05-09_13-00-Region1.xml2
+├── 2025-05-09_13-00-Region1.png
+├── 2025-05-09_13-00-Region1.raw
+├── 2025-05-09_13-00-Region1.ini
+│
+├── 2025-05-09_13-00-OpenSim.ini
+└── 2025-05-09_13-00-GridCommon.ini
+```
 
 ---
 
 ## ⚙️ Voraussetzungen
 
-- Regionsverzeichnisse liegen in `sim1/bin/Regions/`, `sim2/bin/Regions/` usw.
-- Jede Region besitzt eine `.ini`-Datei im entsprechenden Verzeichnis.
-- Jede Sim läuft in einer `screen`-Sitzung namens `simX` (z. B. `sim1`).
-- Das Skript wird im Hauptverzeichnis mit allen `simX`-Ordnern ausgeführt.
-- Die `log`-Funktion ist verfügbar und für Ausgaben zuständig.
+* `simX/bin/Regions/*.ini` enthält Regionsdefinitionen mit Sektionsnamen.
+* Mehrere Regionen in einer `.ini`-Datei werden vollständig unterstützt.
+* Die Regionen laufen in `screen`-Sessions mit den Namen `simX` (z. B. `sim1`).
+* Das Skript liegt im Verzeichnis über allen `simX`-Ordnern.
+* Eine `log`-Funktion für farbige/strukturierte Ausgaben ist eingebunden.
+* `crudini` ist installiert (zum Einlesen der Sektionsnamen).
 
 ---
 
 ## 🧾 Ablauf
 
 1. **Initialisierung**
-   - Aktuelles Datum/Zeit wird als Präfix für alle Dateien verwendet.
-   - Haupt-Backupverzeichnis wird erstellt: `backup/`.
 
-2. **Durchlauf aller Sims (sim1 bis sim999)**
-   - Es wird geprüft, ob `bin/Regions/` existiert.
-   - Falls ja, wird ein Backup-Unterverzeichnis erstellt: `backup/simX/`.
+   * Zeitstempel wird generiert.
+   * Backupverzeichnis (`backup/`) wird erzeugt.
 
-3. **Regionen iterieren**
-   - Alle `.ini`-Dateien werden gelesen (ohne `.offline`-Dateien).
-   - Für jede Region:
-     - `change region` wird per `screen` ausgeführt.
-     - `save oar`, `save xml2`, `terrain save` (PNG und RAW).
-     - `.ini`-Konfiguration wird gesichert.
+2. **Iteration über `sim1`–`sim999`**
 
-4. **Logging**
-   - Jeder Schritt wird sauber und farbig über die `log`-Funktion ausgegeben.
+   * Falls `simX/bin/Regions/` existiert:
+
+     * Backup-Zielverzeichnis wird angelegt.
+
+3. **Auslesen der Regionsnamen**
+
+   * Alle Sektionsnamen aller `.ini`-Dateien im `Regions/`-Verzeichnis werden gesammelt.
+   * Dateinamen werden **nicht** verwendet.
+   * `.offline`-Dateien werden ignoriert.
+
+4. **Pro Region (Sektionsname)**
+
+   * Region wird aktiviert mit `change region`.
+   * OAR-, XML2- und Terrain-Dateien (PNG & RAW) werden per `screen` gespeichert.
+   * Konfiguration wird gesichert (aus der .ini-Datei, in der die Sektion gefunden wurde).
+
+5. **Pro Simulation**
+
+   * Die Dateien `OpenSim.ini` und `config-include/GridCommon.ini` werden kopiert, wenn vorhanden.
+
+6. **Logging**
+
+   * Alle Schritte werden mit Symbolen und Farben geloggt.
 
 ---
 
 ## ✅ Hinweise
 
-- `.offline`-Dateien werden automatisch ignoriert.
-- Sicherstellung, dass `screen` korrekt installiert und verbunden ist.
-- Bei großen Regionen empfiehlt sich, zwischen den Speicherbefehlen längere `sleep`-Wartezeiten einzubauen.
-- Für geplante Ausführung kann ein `cronjob` oder Systemd-Timer verwendet werden.
+* Nur aktive `.ini`-Dateien mit Sektionsnamen werden berücksichtigt.
+* Das Backup berücksichtigt beliebig viele Regionen pro Datei.
+* Funktioniert mit konsistenter `screen`-Nutzung.
+* Sleep-Intervalle (z. B. `sleep 1`) zwischen Kommandos können bei Bedarf verlängert werden.
+* Erweiterbar mit `cron`, `systemd` oder externer Triggerung.
 
 ---
 
@@ -70,7 +88,7 @@ backup/simX/
 ```bash
 source ./dein_script.sh
 regionbackup
-````
+```
 
 ---
 
@@ -84,13 +102,8 @@ regionbackup
 📄  XML2 gespeichert: 2025-05-09_13-00-RegionA.xml2
 📄  Terrain (PNG & RAW) gespeichert: 2025-05-09_13-00-RegionA.{png,raw}
 ⚙️  Konfig gesichert: 2025-05-09_13-00-RegionA.ini
+⚙️  OpenSim.ini gesichert: 2025-05-09_13-00-OpenSim.ini
+⚙️  GridCommon.ini gesichert: 2025-05-09_13-00-GridCommon.ini
 ✓  Automatisches Regionen-Backup abgeschlossen.
 ```
 
----
-
-## 🧰 Erweiterungen möglich
-
-* Automatische `tar.gz`-Archivierung nach Backup
-* Upload zu externem Speicher (z. B. Nextcloud, S3)
-* Rotation älterer Backups (z. B. nur die letzten 7 behalten)
