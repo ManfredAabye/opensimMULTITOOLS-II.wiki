@@ -19,8 +19,8 @@
 ## 📂 Wichtige Dateien
 
 * **`osmtool.sh`**: Hauptskript zur Verwaltung der OpenSimulator-Instanzen.
-* **`updatelibrary.py`**: Python-Skript zur Aktualisierung von Bibliotheken.
-* **`updatelibrary25.py`**: Aktualisierte Version des Bibliothek-Aktualisierungsskripts.
+* **`updatelibrary.py`**: Python-Skript zur Aktualisierung von Bibliotheken. ⚠️ (Experimentell)
+* **`updatelibrary25.py`**: Aktualisierte Version des Bibliothek-Aktualisierungsskripts. ⚠️ (Experimentell)
 * **`README.md`**: Enthält detaillierte Anweisungen und Informationen zur Nutzung des Projekts.
 
 ## 🔗 Weitere Ressourcen
