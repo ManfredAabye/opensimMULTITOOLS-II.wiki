@@ -17,7 +17,7 @@ Das `robustbackup`-Skript erstellt automatisierte Backups der **MariaDB-Datenban
 
 * Prüft und repariert die Datenbank (`mysqlcheck`)
 * Sichert **alle Tabellen außer `assets`** einzeln und komprimiert
-* Sichert die `assets`-Tabelle **nach `assetType` gruppiert** und filtert nur die letzten X Jahre (Standard: 15)
+* Sichert die `assets`-Tabelle **nach `assetType` gruppiert** und filtert nur die letzten X Jahre (Standard: 30)
 * Kopiert die wichtigsten Konfigurationsdateien aus `robust/bin`
 * Optional: erstellt ein `.tgz`-Archiv des gesamten Backups
 
