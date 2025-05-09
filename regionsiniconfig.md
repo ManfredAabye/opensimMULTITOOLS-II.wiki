@@ -131,3 +131,4 @@ Die Regionseinträge werden gespeichert in:
 ```
 simX/bin/Regions/RegionName.ini
 ```
+MaptileStaticFile: Bitte geben Sie einen externen Pfad zur statischen Maptile-Datei an. Verwenden Sie nicht den internen Pfad innerhalb des OpenSimulator-Verzeichnisses.
