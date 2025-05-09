@@ -1,62 +1,33 @@
-## 📖 Inhaltsverzeichnis  
+# 🧰 opensimMULTITOOLS-II – Übersicht
 
-### 🖥️ OpenSim Grundbefehle  
-- [opensimstart](opensimstart)  
-- [opensimstop](opensimstop)  
-- [opensimrestart](opensimrestart)  
-- [check_screens](check_screens)  
+**opensimMULTITOOLS-II** ist eine Sammlung von Bash Funktionen zur Verwaltung von OpenSimulator-Grids. Es bietet Funktionen wie Installation, Start, Stopp, Neustart, Backup und automatische Wartung von OpenSim-Instanzen. Das Projekt richtet sich an Nutzer, die OpenSimulator effizient betreiben möchten.
 
-### 🔄 System-Checks & Setup  
-- [servercheck](servercheck)  
-- [createdirectory](createdirectory)  
-- [setcrontab](setcrontab)  
+## ⚠️ Warnhinweise
 
-### 🔧 Git-Operationen  
-- [opensimgitcopy](opensimgitcopy)  
-- [moneygitcopy](moneygitcopy)  
-- [ruthrothgit](ruthrothgit)
-- [avatarassetsgit](avatarassetsgit)
-- [osslscriptsgit](osslscriptsgit)  
-- [pbrtexturesgit](pbrtexturesgit)
-- [downloadallgit](downloadallgit)  
-- [versionrevision](versionrevision)  
+* **Alpha-Status**: Das Skript befindet sich in der Entwicklung und kann unbeabsichtigte Datenverluste verursachen.
+* **Backups erforderlich**: Vor jeder Ausführung sollten vollständige Backups aller betroffenen Systeme und Daten erstellt werden.
+* **Haftungsausschluss**: Es wird keine Haftung für Datenverlust, Systemausfälle oder Folgeschäden übernommen.
+* **Eingeschränkte Zuverlässigkeit**: Selbst als "sicher" markierte Funktionen können unerwartete Ergebnisse liefern.
 
-### 📂 OpenSim Build & Deployment  
-- [opensimbuild](opensimbuild)  
-- [opensimcopy](opensimcopy)  
-- [opensimupgrade](opensimupgrade)  
-- [database_setup](database_setup)  
+## 🗂️ Hauptfunktionen
 
-### ⚙️ Konfigurationsmanagement  
-- [moneyserveriniconfig](moneyserveriniconfig)
-- [opensiminiconfig](opensiminiconfig)
-- [robusthginiconfig](robusthginiconfig)
-- [robustiniconfig](robustiniconfig)
-- [gridcommoniniconfig](gridcommoniniconfig)
-- [standalonecommoniniconfig](standalonecommoniniconfig)
-- [flotsaminiconfig](flotsaminiconfig)
-- [osslenableiniconfig](osslenableiniconfig)
-- [welcomeiniconfig](welcomeiniconfig)
-- [regionsiniconfig](regionsiniconfig)
-- [iniconfig](iniconfig)
+* **Installation**: Automatisierte Einrichtung von OpenSimulator-Instanzen.
+* **Start/Stopp/Neustart**: Verwaltung der OpenSimulator-Dienste.
+* **Backup**: Erstellung von Sicherungskopien der Konfigurationen und Daten.
+* **Automatische Wartung**: Geplante Aufgaben zur Überwachung und Wartung der Dienste.
 
-### 📜 INI-Operationen  
-- [verify_ini_section](verify_ini_section)  
-- [verify_ini_key](verify_ini_key)  
-- [add_ini_section](add_ini_section)  
-- [set_ini_key](set_ini_key)  
-- [del_ini_section](del_ini_section)
+## 📂 Wichtige Dateien
 
-### 📜 XML-Operationen  
-- [verify_xml_section](verify_xml_section)  
-- [add_xml_section](add_xml_section)  
-- [del_xml_section](del_xml_section)
+* **`osmtool.sh`**: Hauptskript zur Verwaltung der OpenSimulator-Instanzen.
+* **`updatelibrary.py`**: Python-Skript zur Aktualisierung von Bibliotheken.
+* **`updatelibrary25.py`**: Aktualisierte Version des Bibliothek-Aktualisierungsskripts.
+* **`README.md`**: Enthält detaillierte Anweisungen und Informationen zur Nutzung des Projekts.
 
-### 🧹 Systembereinigung  
-- [reboot](reboot)  
-- [cacheclean](cacheclean)  
-- [logclean](logclean)  
-- [mapclean](mapclean)  
-- [renamefiles](renamefiles)  
-- [clean_linux_logs](clean_linux_logs)  
+## 🔗 Weitere Ressourcen
 
+* **GitHub-Repository**: [opensimMULTITOOLS-II](https://github.com/ManfredAabye/opensimMULTITOOLS-II)
+* **Diskussion und Support**: [GridTalk.de – opensimMULTITOOL II](https://www.gridtalk.de/showthread.php?page=3&tid=5040)
+
+---
+
+⚠️ Es wird empfohlen, alle Skripte in einer sicheren Testumgebung zu prüfen, bevor sie in einer Produktionsumgebung eingesetzt werden.
